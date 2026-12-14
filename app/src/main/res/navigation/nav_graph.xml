@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inicioFragment">
+
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="com.patasamigas.huellas.ui.inicio.InicioFragment"
+        android:label="@string/title_inicio"
+        tools:layout="@layout/fragment_inicio">
+        <action
+            android:id="@+id/action_inicio_a_animales"
+            app:destination="@id/animalesFragment" />
+        <action
+            android:id="@+id/action_inicio_a_ajustes"
+            app:destination="@id/ajustesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/animalesFragment"
+        android:name="com.patasamigas.huellas.ui.animales.AnimalesFragment"
+        android:label="@string/title_animales"
+        tools:layout="@layout/fragment_animales">
+        <action
+            android:id="@+id/action_animales_a_ficha"
+            app:destination="@id/fichaFragment" />
+        <action
+            android:id="@+id/action_animales_a_edicion"
+            app:destination="@id/edicionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fichaFragment"
+        android:name="com.patasamigas.huellas.ui.ficha.FichaFragment"
+        android:label="@string/title_ficha"
+        tools:layout="@layout/fragment_ficha">
+        <argument
+            android:name="animalId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_ficha_a_edicion"
+            app:destination="@id/edicionFragment" />
+        <deepLink app:uri="huellas://animal/{animalId}" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/edicionFragment"
+        android:name="com.patasamigas.huellas.ui.edicion.EdicionFragment"
+        android:label="@string/title_alta_animal"
+        tools:layout="@layout/fragment_edicion">
+        <argument
+            android:name="animalId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ajustesFragment"
+        android:name="com.patasamigas.huellas.ui.ajustes.AjustesFragment"
+        android:label="@string/title_ajustes"
+        tools:layout="@layout/fragment_ajustes" />
+
+</navigation>

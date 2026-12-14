@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_filtro"
+        android:title="@string/menu_filtro"
+        app:showAsAction="always">
+        <menu>
+            <group android:id="@+id/grupo_filtro" android:checkableBehavior="single">
+                <item
+                    android:id="@+id/filtro_todos"
+                    android:title="@string/filtro_todos" />
+                <item
+                    android:id="@+id/filtro_en_acogida"
+                    android:title="@string/filtro_en_acogida" />
+                <item
+                    android:id="@+id/filtro_reservado"
+                    android:title="@string/filtro_reservado" />
+                <item
+                    android:id="@+id/filtro_adoptado"
+                    android:title="@string/filtro_adoptado" />
+            </group>
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Memoria técnica — Huellas</title>
+<style>
+  @page { size: A4; margin: 11mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #2b2b28;
+    font-size: 9.3pt;
+    line-height: 1.38;
+  }
+  h1 { font-size: 17pt; color: #1B5E42; margin: 0 0 2px; }
+  h2 {
+    font-size: 12pt; color: #1B5E42; border-bottom: 2px solid #2E7D5B;
+    padding-bottom: 2px; margin: 4px 0 5px;
+  }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 10pt; color: #2E7D5B; margin: 10px 0 4px; }
+  p { margin: 4px 0; text-align: justify; }
+  .page { page-break-after: always; padding-top: 2px; }
+  .page:last-child { page-break-after: auto; }
+  .cover {
+    height: 100%; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+  }
+  .cover .paw { font-size: 46pt; color: #2E7D5B; margin-bottom: 6px; }
+  .cover h1 { font-size: 30pt; }
+  .cover .sub { font-size: 13pt; color: #555; margin-top: 2px; }
+  .cover .meta { margin-top: 40px; font-size: 10pt; color: #444; line-height: 1.8; }
+  table {
+    width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.6pt;
+  }
+  th, td { border: 1px solid #cfcac0; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #2E7D5B; color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: #FAF7F2; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .shot { text-align: center; }
+  .shot img {
+    width: 118px; border: 1px solid #ddd; border-radius: 4px; display: block;
+  }
+  .shot.wide img { width: 180px; }
+  .shot span { display: block; font-size: 7.3pt; color: #555; margin-top: 2px; width: 118px; }
+  .shot.wide span { width: 180px; }
+  .badge {
+    display: inline-block; background: #F2A65A; color: #2b2b28; font-weight: 600;
+    border-radius: 10px; padding: 1px 8px; font-size: 8pt; margin-right: 4px;
+  }
+  .nav-diagram {
+    font-family: Consolas, monospace; font-size: 8.3pt; background: #FAF7F2;
+    border: 1px solid #e0dccf; border-radius: 6px; padding: 10px; white-space: pre;
+    line-height: 1.5;
+  }
+  .note {
+    background: #fff6e8; border-left: 3px solid #F2A65A; padding: 6px 10px;
+    font-size: 8.4pt; margin: 8px 0;
+  }
+  ul { margin: 4px 0; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  .cols2 { display: flex; gap: 16px; }
+  .cols2 > div { flex: 1; }
+  .footer-tag { font-size: 7.6pt; color: #999; text-align: right; }
+  .header-compact {
+    text-align: center; border-bottom: 2px solid #2E7D5B; padding-bottom: 8px; margin-bottom: 10px;
+  }
+  .header-compact h1 { font-size: 20pt; margin-bottom: 2px; }
+  .header-compact .sub { font-size: 8.6pt; color: #555; }
+  .grid.tight { gap: 5px; margin: 3px 0; }
+  .grid.tight .shot img { width: 86px; }
+  .grid.tight .shot span { width: 86px; font-size: 6.8pt; }
+  .page h3 { margin: 6px 0 3px; }
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1: PORTADA COMPACTA + LIMITACIONES -->
+<div class="page">
+  <div class="header-compact">
+    <h1>🐾 Huellas</h1>
+    <div class="sub">Aplicación de gestión de animales para la protectora "Patas Amigas" — Memoria técnica · Proyecto Integrador · Módulo 0489 · Unidades 1 y 2 · CFGS DAM · Curso 2026/2027</div>
+  </div>
+  <h2>1. Análisis del entorno móvil (Unidad 1)</h2>
+
+  <h3>1.1 Limitaciones del dispositivo móvil y decisiones técnicas</h3>
+  <table>
+    <tr><th>Limitación</th><th>Riesgo si no se tiene en cuenta</th><th>Decisión técnica adoptada en Huellas</th></tr>
+    <tr>
+      <td><b>Conectividad</b> intermitente o nula en el local de la protectora</td>
+      <td>La app deja de funcionar sin cobertura/Wi-Fi</td>
+      <td>Persistencia 100% local con <b>Room</b> (SQLite). Ninguna pantalla depende de red; la app funciona igual con el móvil en modo avión.</td>
+    </tr>
+    <tr>
+      <td><b>Memoria y batería</b> limitadas (terminales de gama media/baja)</td>
+      <td>Tirones de interfaz, consumo excesivo, cierres por el sistema</td>
+      <td><b>RecyclerView + ViewHolder</b> para reciclar vistas de la lista; un único <b>ExecutorService</b> en segundo plano para Room; iconografía en <b>vector drawable</b> en vez de bitmaps pesados.</td>
+    </tr>
+    <tr>
+      <td><b>Almacenamiento</b> reducido</td>
+      <td>La app ocupa demasiado espacio o duplica datos</td>
+      <td>Base de datos SQLite ligera; las fotos de los animales se guardan una sola vez en el almacenamiento privado de la app (<code>getExternalFilesDir</code>), sin copias.</td>
+    </tr>
+    <tr>
+      <td><b>Seguridad y permisos</b></td>
+      <td>Acceso no controlado a cámara/archivos; filtración de rutas de archivo</td>
+      <td>Permiso de <b>cámara en tiempo de ejecución</b> (RF8); <b>FileProvider</b> para compartir la foto con la app de cámara sin exponer la ruta real; APK firmada con keystore propio; credenciales de firma excluidas del repositorio.</td>
+    </tr>
+    <tr>
+      <td><b>Diversidad de dispositivos</b> (pantallas, densidades, versiones de Android)</td>
+      <td>Layouts rotos o recortados en pantallas distintas a la usada para diseñar</td>
+      <td><b>ConstraintLayout</b> en todas las pantallas, medidas siempre en <code>dp</code>/<code>sp</code> (nunca <code>px</code>); <code>minSdk 24</code>; pruebas en dos perfiles de dispositivo (teléfono y tablet, apartado 3).</td>
+    </tr>
+  </table>
+
+  <h3>1.2 Justificación de la plataforma</h3>
+  <table>
+    <tr><th>Criterio</th><th>Android nativo (elegido)</th><th>iOS nativo</th><th>Multiplataforma (Flutter/RN)</th></tr>
+    <tr>
+      <td>Parque de dispositivos real de la protectora (voluntariado, gama media/baja)</td>
+      <td>Coincide: Android es mayoritario en ese perfil de usuario</td>
+      <td>Apple es minoritario en este contexto y más caro</td>
+      <td>Igualmente válido, pero añade una capa innecesaria</td>
+    </tr>
+    <tr>
+      <td>Conocimientos del equipo de desarrollo (ciclo DAM)</td>
+      <td>Java y Android SDK se dominan directamente</td>
+      <td>Exigiría aprender Swift/Xcode desde cero</td>
+      <td>Curva de aprendizaje de un framework nuevo</td>
+    </tr>
+    <tr>
+      <td>Acceso a APIs nativas (cámara, almacenamiento, notificaciones)</td>
+      <td>Directo y estable</td>
+      <td>Directo, pero en otra plataforma</td>
+      <td>A través de una capa de abstracción, con posibles bugs o retrasos de compatibilidad</td>
+    </tr>
+    <tr>
+      <td>Mantenimiento futuro por la propia protectora</td>
+      <td>Un único proyecto Java, estructura estándar de Android Studio</td>
+      <td>—</td>
+      <td>Depende del ciclo de vida del framework elegido</td>
+    </tr>
+  </table>
+  <p><b>Decisión:</b> Android nativo en Java. Es la opción que mejor encaja con el dispositivo real que usan los voluntarios y con el conocimiento del equipo, evitando dependencias externas innecesarias para una app de uso interno y sin conexión.</p>
+
+  <h3>1.3 Justificación de <code>minSdk 24</code> (Android 7.0 Nougat)</h3>
+  <ul>
+    <li>Cubre prácticamente la totalidad de los dispositivos Android activos en la actualidad, incluyendo los terminales más antiguos que puede tener una protectora con pocos recursos económicos.</li>
+    <li>Permite usar sin adaptaciones las librerías empleadas: <b>Room</b>, <b>Navigation Component</b>, <b>Material Components</b> y <b>ViewBinding</b>.</li>
+    <li>Evita el coste de dar soporte a versiones muy antiguas (API &lt; 24), donde el modelo de permisos en tiempo de ejecución y el soporte de Material Design son incompletos o inexistentes.</li>
+  </ul>
+</div>
+
+<!-- PAGINA 2: MODELO DE DATOS Y NAVEGACION -->
+<div class="page">
+  <h2>2. Diseño de la aplicación</h2>
+
+  <h3>2.1 Modelo de datos</h3>
+  <div class="cols2">
+    <div>
+      <p><b>Animal</b> (tabla <code>animales</code>)</p>
+      <ul>
+        <li>id (PK, autogenerado)</li>
+        <li>nombre</li>
+        <li>especie (Perro / Gato / Otro)</li>
+        <li>estado (En acogida / Reservado / Adoptado)</li>
+        <li>fechaEntrada</li>
+        <li>fotoUri (opcional, RF8)</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Registro</b> (tabla <code>registros</code>)</p>
+      <ul>
+        <li>id (PK, autogenerado)</li>
+        <li>animalId (FK → Animal.id, <code>ON DELETE CASCADE</code>)</li>
+        <li>tipo (Paseo / Medicación)</li>
+        <li>fechaHora</li>
+        <li>voluntario</li>
+      </ul>
+    </div>
+  </div>
+  <p>Al borrar un animal, Room elimina automáticamente sus registros asociados (clave foránea en cascada), verificado en la prueba instrumentada <code>borrarAnimalBorraSusRegistrosEnCascada</code>.</p>
+
+  <h3>2.2 Navegación (Navigation Component + Safe Args)</h3>
+  <div class="nav-diagram">              ┌───────────────┐
+              │    Inicio     │  (destino de inicio)
+              └───┬───────┬───┘
+                  │       │
+         ┌────────▼──┐  ┌─▼────────┐
+         │ Animales  │  │ Ajustes  │
+         └──┬─────┬──┘  └──────────┘
+            │     │
+   ┌────────▼─┐ ┌─▼──────────┐
+   │  Ficha    │ │  Edición   │  (alta / edición, animalId)
+   │(animalId) ├─►(animalId)  │
+   └───────────┘ └────────────┘</div>
+  <p>Una única <code>Activity</code> aloja un <code>NavHostFragment</code> con 5 fragments. El id del animal viaja entre pantallas mediante argumentos tipados generados por <b>Safe Args</b> (<code>app:argType="integer"</code>), evitando el uso de claves de <code>Bundle</code> sin tipar. La ficha (RF9) admite además el enlace profundo <code>huellas://animal/&#123;animalId&#125;</code>, declarado en el propio grafo de navegación.</p>
+
+  <h3>2.3 Persistencia e hilos</h3>
+  <p>Toda operación de base de datos (<code>HuellasDao</code>, generado por Room) se ejecuta en un <b>ExecutorService</b> de un único hilo, y el resultado se entrega a la interfaz mediante <code>Activity.runOnUiThread</code>, a través de una clase <code>HuellasRepository</code> con un patrón de <i>callback</i> genérico. Así se garantiza que ninguna pantalla accede a la base de datos desde el hilo principal, evitando bloqueos de interfaz (ANR).</p>
+  <div class="note">Las entradas de texto y la fecha elegida en el formulario de alta/edición se conservan al rotar la pantalla gracias a <code>android:freezesText="true"</code>; la foto pendiente de guardar (RF8) se restaura explícitamente mediante <code>onSaveInstanceState</code>, ya que no está ligada a ninguna vista.</p></div>
+</div>
+
+<!-- PAGINA 3: PERFILES DE DISPOSITIVO -->
+<div class="page">
+  <h2>3. Pruebas en dos perfiles de dispositivo</h2>
+  <p>Se ha probado la aplicación en dos configuraciones de pantalla muy distintas para comprobar que <code>ConstraintLayout</code> con medidas en <code>dp</code>/<code>sp</code> se adapta correctamente: un <b>teléfono</b> (Pixel 6, 1080×2400) y una <b>tablet</b> en horizontal (2560×1600).</p>
+  <div class="note">
+    <b>Nota de transparencia:</b> el entorno de desarrollo disponible solo incluye imágenes de sistema Android API 37; no fue posible descargar una imagen API 24 sin herramientas adicionales de línea de comandos no presentes en este equipo. Por ello, ambos perfiles se ejecutan sobre la misma versión de Android, pero con tamaños y densidades de pantalla muy distintos (teléfono vs. tablet), que es precisamente la variable de compatibilidad que <code>ConstraintLayout</code> + <code>minSdk 24</code> deben resolver.
+  </div>
+
+  <h3>Perfil teléfono</h3>
+  <div class="grid">
+    <div class="shot"><img src="shot_inicio2.png"><span>Inicio</span></div>
+    <div class="shot"><img src="lifecycle_3animales.png"><span>Lista de animales</span></div>
+    <div class="shot"><img src="shot_inicio_oscuro.png"><span>Modo oscuro</span></div>
+  </div>
+
+  <h3>Perfil tablet (2560×1600, horizontal)</h3>
+  <div class="grid">
+    <div class="shot wide"><img src="shot_tablet_inicio.png"><span>Inicio en tablet</span></div>
+    <div class="shot wide"><img src="shot_tablet_animales.png"><span>Lista de animales en tablet</span></div>
+  </div>
+</div>
+
+<!-- PAGINA 4: FUNCIONALIDADES RF1-RF9 -->
+<div class="page">
+  <h2>4. Funcionalidades implementadas (Unidad 2)</h2>
+
+  <h3><span class="badge">RF1-RF2</span>Listado de animales y filtro por estado</h3>
+  <div class="grid tight">
+    <div class="shot"><img src="lifecycle_3animales.png"><span>Tarjetas con Chip de estado</span></div>
+    <div class="shot"><img src="shot_filtro_menu.png"><span>Menú de filtro</span></div>
+    <div class="shot"><img src="shot_filtro_reservado.png"><span>Filtrado por "Reservado"</span></div>
+  </div>
+
+  <h3><span class="badge">RF3</span>Alta / edición con validación y fecha</h3>
+  <div class="grid tight">
+    <div class="shot"><img src="check_fab.png"><span>Formulario de alta</span></div>
+    <div class="shot"><img src="shot_validacion.png"><span>Validación de nombre</span></div>
+    <div class="shot"><img src="shot_datepicker.png"><span>Selector de fecha</span></div>
+  </div>
+
+  <h3><span class="badge">RF4-RF5</span>Ficha del animal y registro de paseos/medicación</h3>
+  <div class="grid tight">
+    <div class="shot"><img src="shot_editar_final.png"><span>Ficha con título dinámico al editar</span></div>
+    <div class="shot"><img src="shot_ficha_registros.png"><span>Paseo y medicación registrados</span></div>
+  </div>
+
+  <h3><span class="badge">RF6</span>Eliminar registro con confirmación y deshacer</h3>
+  <div class="grid tight">
+    <div class="shot"><img src="shot_confirmar_eliminar.png"><span>Diálogo de confirmación</span></div>
+    <div class="shot"><img src="shot_snackbar.png"><span>Snackbar con "Deshacer"</span></div>
+  </div>
+
+  <h3><span class="badge">RF7</span>Ajustes (nombre y modo oscuro persistentes)</h3>
+  <div class="grid tight">
+    <div class="shot"><img src="shot_ajustes_guardado.png"><span>Ajustes guardados</span></div>
+  </div>
+
+  <h3><span class="badge">RF8 (opcional)</span>Foto con cámara · <span class="badge">RF9 (opcional)</span>Enlace profundo</h3>
+  <div class="grid tight">
+    <div class="shot"><img src="shot_permiso_camara.png"><span>Permiso de cámara</span></div>
+    <div class="shot"><img src="shot_camara2.png"><span>Captura de foto</span></div>
+    <div class="shot"><img src="shot_deeplink.png"><span>huellas://animal/&#123;id&#125;</span></div>
+  </div>
+</div>
+
+<!-- PAGINA 5: CICLO DE VIDA Y PRUEBAS -->
+<div class="page">
+  <h2>5. Demostración del ciclo de vida de la aplicación</h2>
+  <p>Se ha generado una APK firmada (<code>huellas-release.jks</code>, excluida del repositorio) y se ha seguido este ciclo completo sobre dispositivo real/emulado:</p>
+  <ol>
+    <li>Compilación e instalación de <b>v1</b> (<code>versionCode=1</code>, <code>versionName="1.0"</code>) y alta de 3 animales (Lola, Misu, Toby).</li>
+    <li>Incremento de versión a <b>v2</b> (<code>versionCode=2</code>, <code>versionName="1.1"</code>) y reconstrucción de la APK firmada.</li>
+    <li>Instalación de v2 <b>sobre</b> v1 (actualización, sin desinstalar): los 3 animales siguen presentes, porque la base de datos Room vive en el almacenamiento privado de la app y una actualización no la borra.</li>
+    <li>Desinstalación completa de la app y nueva instalación limpia: la lista aparece vacía, porque desinstalar elimina todo el almacenamiento privado, incluida la base de datos SQLite.</li>
+  </ol>
+  <div class="grid tight">
+    <div class="shot"><img src="lifecycle_v1_inicio.png"><span>v1 recién instalada (1.0)</span></div>
+    <div class="shot"><img src="lifecycle_3animales.png"><span>3 animales dados de alta</span></div>
+    <div class="shot"><img src="lifecycle_v2_persistencia.png"><span>Tras actualizar a v2: datos intactos</span></div>
+    <div class="shot"><img src="lifecycle_desinstalado.png"><span>Tras desinstalar y reinstalar: vacío</span></div>
+  </div>
+
+  <h2>6. Pruebas automáticas</h2>
+  <p>Pruebas instrumentadas de Room (<code>HuellasDaoTest</code>, base de datos en memoria), ejecutadas con <code>./gradlew connectedAndroidTest</code>:</p>
+  <table>
+    <tr><th>Prueba</th><th>Qué verifica</th><th>Resultado</th></tr>
+    <tr><td><code>insertarYLeerAnimal</code></td><td>Insertar un animal y recuperarlo por id</td><td>✔ Correcto</td></tr>
+    <tr><td><code>filtrarPorEstado</code></td><td>El filtro por estado devuelve solo los animales esperados</td><td>✔ Correcto</td></tr>
+    <tr><td><code>borrarAnimalBorraSusRegistrosEnCascada</code></td><td>Al borrar un animal, sus paseos/medicaciones desaparecen (FK en cascada)</td><td>✔ Correcto</td></tr>
+  </table>
+  <p>Resultado total: <b>3 de 3 pruebas superadas</b> (0 fallos).</p>
+
+  <h2>7. Material Design y usabilidad</h2>
+  <ul>
+    <li>Tema único <code>Theme.Huellas</code> (<code>MaterialComponents.DayNight.NoActionBar</code>) con la paleta de la protectora (verde principal, acento naranja), definida una sola vez en <code>colors.xml</code>/<code>themes.xml</code> y con variante de noche para el modo oscuro.</li>
+    <li>Componentes Material en toda la app: <code>CardView</code> y <code>Chip</code> de color para el estado del animal, <code>FloatingActionButton</code> para dar de alta, <code>Snackbar</code> para deshacer, <code>AlertDialog</code> para confirmar borrados, <code>TextInputLayout</code> con mensajes de error.</li>
+    <li>Todos los textos están centralizados en <code>strings.xml</code> (sin cadenas sueltas en el código ni en los layouts).</li>
+    <li>Menú de opciones (filtro) y menú contextual (eliminar registro) implementados con la API moderna <code>MenuProvider</code>, en lugar del método <code>onCreateOptionsMenu</code> ya obsoleto.</li>
+  </ul>
+
+  <h2>8. Conclusiones y reparto del trabajo</h2>
+  <p>El proyecto implementa el 100% de los requisitos obligatorios (RF1 a RF7) y ambos requisitos opcionales (RF8 foto con cámara, RF9 enlace profundo), siguiendo todas las restricciones técnicas pedidas: una sola Activity con Navigation Component, <code>ConstraintLayout</code> con <code>dp</code>/<code>sp</code>, ninguna operación de base de datos en el hilo principal, formularios que no pierden datos al rotar la pantalla, y un único tema Material compartido por toda la aplicación.</p>
+  <p>El trabajo se ha realizado de forma individual, cubriendo tanto el análisis (Unidad 1) como el desarrollo completo de la interfaz, la navegación, la persistencia y las pruebas (Unidad 2). El control de versiones se ha llevado con Git, con commits agrupados por funcionalidad, y el proyecto se entrega también publicado en un repositorio de GitHub.</p>
+</div>
+
+</body>
+</html>

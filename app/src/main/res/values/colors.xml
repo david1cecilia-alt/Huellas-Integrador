@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="patas_verde_primario">#2E7D5B</color>
+    <color name="patas_verde_oscuro">#1B5E42</color>
+    <color name="patas_naranja_acento">#F2A65A</color>
+    <color name="patas_fondo">#FAF7F2</color>
+    <color name="patas_superficie">#FFFFFF</color>
+    <color name="patas_texto">#2B2B28</color>
+
+    <color name="patas_estado_acogida">#4A90D9</color>
+    <color name="patas_estado_reservado">#F2A65A</color>
+    <color name="patas_estado_adoptado">#6AAE7A</color>
+
+    <color name="patas_fondo_noche">#1C1C1A</color>
+    <color name="patas_superficie_noche">#272724</color>
+</resources>

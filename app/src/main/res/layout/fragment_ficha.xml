@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/tarjeta_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/imagen_animal"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@color/patas_fondo"
+                android:contentDescription="@string/cd_foto_animal"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_pata"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/texto_nombre_animal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="@id/imagen_animal"
+                app:layout_constraintStart_toEndOf="@id/imagen_animal"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Lola" />
+
+            <TextView
+                android:id="@+id/texto_especie_animal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="4dp"
+                android:textColor="?android:attr/textColorSecondary"
+                app:layout_constraintTop_toBottomOf="@id/texto_nombre_animal"
+                app:layout_constraintStart_toEndOf="@id/imagen_animal"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Perro · En acogida" />
+
+            <TextView
+                android:id="@+id/texto_fecha_entrada"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="2dp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp"
+                app:layout_constraintTop_toBottomOf="@id/texto_especie_animal"
+                app:layout_constraintStart_toEndOf="@id/imagen_animal"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="Entrada: 01/03/2026" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/texto_seccion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/seccion_paseos_medicacion"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tarjeta_info"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/boton_registrar_paseo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:text="@string/boton_registrar_paseo"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/texto_seccion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/boton_registrar_medicacion" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/boton_registrar_medicacion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="8dp"
+        android:text="@string/boton_registrar_medicacion"
+        android:textSize="12sp"
+        app:layout_constraintTop_toTopOf="@id/boton_registrar_paseo"
+        app:layout_constraintStart_toEndOf="@id/boton_registrar_paseo"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista_registros"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/boton_registrar_paseo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:listitem="@layout/item_registro" />
+
+    <TextView
+        android:id="@+id/texto_sin_registros"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="24dp"
+        android:gravity="center"
+        android:text="@string/vacio_sin_registros"
+        android:textColor="?android:attr/textColorSecondary"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/boton_registrar_paseo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

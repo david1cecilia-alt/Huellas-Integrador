@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Huellas</string>
+
+    <string name="title_inicio">Huellas</string>
+    <string name="title_animales">Animales</string>
+    <string name="title_ficha">Ficha del animal</string>
+    <string name="title_alta_animal">Nuevo animal</string>
+    <string name="title_editar_animal">Editar animal</string>
+    <string name="title_ajustes">Ajustes</string>
+
+    <string name="saludo_formato">¡Hola, %1$s!</string>
+    <string name="subtitulo_inicio">Protectora Patas Amigas</string>
+    <string name="boton_ver_animales">Ver animales</string>
+    <string name="boton_ir_ajustes">Ajustes</string>
+
+    <string name="menu_filtro">Filtrar</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_en_acogida">En acogida</string>
+    <string name="filtro_reservado">Reservado</string>
+    <string name="filtro_adoptado">Adoptado</string>
+
+    <string name="estado_en_acogida">En acogida</string>
+    <string name="estado_reservado">Reservado</string>
+    <string name="estado_adoptado">Adoptado</string>
+
+    <string name="especie_perro">Perro</string>
+    <string name="especie_gato">Gato</string>
+    <string name="especie_otro">Otro</string>
+
+    <string name="cd_anadir_animal">Añadir animal</string>
+    <string name="sin_animales">Todavía no hay animales. Pulsa + para dar de alta el primero.</string>
+
+    <string name="hint_nombre">Nombre</string>
+    <string name="hint_especie">Especie</string>
+    <string name="hint_estado">Estado</string>
+    <string name="hint_fecha_entrada">Fecha de entrada</string>
+    <string name="error_nombre_obligatorio">El nombre es obligatorio</string>
+    <string name="boton_guardar">Guardar</string>
+    <string name="boton_elegir_fecha">Elegir fecha</string>
+    <string name="fecha_sin_elegir">Sin fecha elegida</string>
+    <string name="cd_foto_animal">Foto del animal</string>
+    <string name="boton_tomar_foto">Tomar foto</string>
+    <string name="permiso_camara_denegado">Sin permiso de cámara no se puede hacer la foto</string>
+
+    <string name="seccion_paseos_medicacion">Paseos y medicación</string>
+    <string name="boton_registrar_paseo">Registrar paseo</string>
+    <string name="boton_registrar_medicacion">Registrar medicación</string>
+    <string name="boton_editar_animal">Editar</string>
+    <string name="registro_paseo">Paseo</string>
+    <string name="registro_medicacion">Medicación</string>
+    <string name="registro_voluntario_formato">Voluntario/a: %1$s</string>
+    <string name="vacio_sin_registros">Todavía no hay paseos ni medicación registrados.</string>
+
+    <string name="menu_eliminar">Eliminar</string>
+    <string name="dialogo_eliminar_titulo">Eliminar registro</string>
+    <string name="dialogo_eliminar_mensaje">¿Seguro que quieres eliminar este registro?</string>
+    <string name="dialogo_eliminar_confirmar">Eliminar</string>
+    <string name="dialogo_eliminar_cancelar">Cancelar</string>
+    <string name="snackbar_registro_eliminado">Registro eliminado</string>
+    <string name="snackbar_deshacer">Deshacer</string>
+
+    <string name="label_nombre_voluntario">Tu nombre</string>
+    <string name="hint_nombre_voluntario">Nombre del voluntario o voluntaria</string>
+    <string name="label_modo_oscuro">Modo oscuro</string>
+    <string name="boton_guardar_ajustes">Guardar ajustes</string>
+    <string name="ajustes_guardados">Ajustes guardados</string>
+    <string name="voluntario_por_defecto">voluntario/a</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Huellas" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/patas_verde_primario</item>
+        <item name="colorPrimaryDark">@color/patas_verde_oscuro</item>
+        <item name="colorAccent">@color/patas_naranja_acento</item>
+        <item name="colorSecondary">@color/patas_naranja_acento</item>
+        <item name="android:windowBackground">@color/patas_fondo</item>
+        <item name="colorSurface">@color/patas_superficie</item>
+        <item name="android:statusBarColor">@color/patas_verde_oscuro</item>
+    </style>
+</resources>
