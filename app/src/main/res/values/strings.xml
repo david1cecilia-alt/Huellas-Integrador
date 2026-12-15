@@ -35,6 +35,8 @@
     <string name="hint_especie">Especie</string>
     <string name="hint_estado">Estado</string>
     <string name="hint_fecha_entrada">Fecha de entrada</string>
+    <string name="especie_estado_formato">%1$s · %2$s</string>
+    <string name="fecha_entrada_formato">%1$s: %2$s</string>
     <string name="error_nombre_obligatorio">El nombre es obligatorio</string>
     <string name="boton_guardar">Guardar</string>
     <string name="boton_elegir_fecha">Elegir fecha</string>
@@ -50,6 +52,7 @@
     <string name="registro_paseo">Paseo</string>
     <string name="registro_medicacion">Medicación</string>
     <string name="registro_voluntario_formato">Voluntario/a: %1$s</string>
+    <string name="registro_tipo_fecha_formato">%1$s · %2$s</string>
     <string name="vacio_sin_registros">Todavía no hay paseos ni medicación registrados.</string>
 
     <string name="menu_eliminar">Eliminar</string>

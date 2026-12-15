@@ -160,8 +160,10 @@ public class FichaFragment extends Fragment {
         ImageView imagen = requireView().findViewById(R.id.imagen_animal);
 
         textoNombre.setText(animal.nombre);
-        textoEspecie.setText(animal.especie + " · " + EstadoUtil.etiqueta(requireContext(), animal.estado));
-        textoFecha.setText(getString(R.string.hint_fecha_entrada) + ": " + formatoFecha.format(animal.fechaEntrada));
+        textoEspecie.setText(getString(R.string.especie_estado_formato,
+                animal.especie, EstadoUtil.etiqueta(requireContext(), animal.estado)));
+        textoFecha.setText(getString(R.string.fecha_entrada_formato,
+                getString(R.string.hint_fecha_entrada), formatoFecha.format(animal.fechaEntrada)));
 
         if (animal.fotoUri != null) {
             imagen.setImageURI(Uri.parse(animal.fotoUri));

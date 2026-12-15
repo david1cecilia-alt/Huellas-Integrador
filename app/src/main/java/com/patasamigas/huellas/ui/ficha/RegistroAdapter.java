@@ -50,7 +50,8 @@ public class RegistroAdapter extends RecyclerView.Adapter<RegistroAdapter.Regist
         String tipo = Registro.TIPO_PASEO.equals(registro.tipo)
                 ? holder.itemView.getContext().getString(R.string.registro_paseo)
                 : holder.itemView.getContext().getString(R.string.registro_medicacion);
-        holder.textoTipo.setText(tipo + " · " + formato.format(registro.fechaHora));
+        holder.textoTipo.setText(holder.itemView.getContext().getString(
+                R.string.registro_tipo_fecha_formato, tipo, formato.format(registro.fechaHora)));
         holder.textoVoluntario.setText(
                 holder.itemView.getContext().getString(R.string.registro_voluntario_formato, registro.voluntario));
         holder.itemView.setTag(registro);
