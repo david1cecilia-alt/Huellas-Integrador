@@ -20,9 +20,10 @@ public class HuellasRepository {
         void onResultado(T resultado);
     }
 
+    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
+
     private final HuellasDao dao;
     private final Activity actividad;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     public HuellasRepository(Context contexto, Activity actividad) {
         this.dao = AppDatabase.obtener(contexto).dao();
