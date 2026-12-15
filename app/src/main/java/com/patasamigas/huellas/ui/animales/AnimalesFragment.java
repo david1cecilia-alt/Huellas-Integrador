@@ -25,6 +25,8 @@ import java.util.List;
 
 public class AnimalesFragment extends Fragment {
 
+    private static final String CLAVE_FILTRO_ACTUAL = "filtro_actual";
+
     private HuellasRepository repositorio;
     private AnimalAdapter adapter;
     private View textoVacio;
@@ -40,6 +42,10 @@ public class AnimalesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View vista, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(vista, savedInstanceState);
+
+        if (savedInstanceState != null) {
+            filtroActual = savedInstanceState.getString(CLAVE_FILTRO_ACTUAL);
+        }
 
         repositorio = new HuellasRepository(requireContext(), requireActivity());
         textoVacio = vista.findViewById(R.id.texto_vacio);
@@ -62,11 +68,20 @@ public class AnimalesFragment extends Fragment {
         cargarAnimales(filtroActual);
     }
 
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (filtroActual != null) {
+            outState.putString(CLAVE_FILTRO_ACTUAL, filtroActual);
+        }
+    }
+
     private MenuProvider crearMenuProvider() {
         return new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                 menuInflater.inflate(R.menu.menu_animales, menu);
+                marcarFiltroActual(menu);
             }
 
             @Override
@@ -92,6 +107,23 @@ public class AnimalesFragment extends Fragment {
                 return false;
             }
         };
+    }
+
+    private void marcarFiltroActual(Menu menu) {
+        int idFiltroActual;
+        if (Animal.ESTADO_EN_ACOGIDA.equals(filtroActual)) {
+            idFiltroActual = R.id.filtro_en_acogida;
+        } else if (Animal.ESTADO_RESERVADO.equals(filtroActual)) {
+            idFiltroActual = R.id.filtro_reservado;
+        } else if (Animal.ESTADO_ADOPTADO.equals(filtroActual)) {
+            idFiltroActual = R.id.filtro_adoptado;
+        } else {
+            idFiltroActual = R.id.filtro_todos;
+        }
+        MenuItem item = menu.findItem(idFiltroActual);
+        if (item != null) {
+            item.setChecked(true);
+        }
     }
 
     private void cargarAnimales(String estado) {
