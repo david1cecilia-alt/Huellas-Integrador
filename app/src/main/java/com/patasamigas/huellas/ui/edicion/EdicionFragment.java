@@ -113,8 +113,20 @@ public class EdicionFragment extends Fragment {
             if (fotoUriPendiente != null) {
                 imagenPreview.setImageURI(Uri.parse(fotoUriPendiente));
             }
-        } else if (animalId != -1) {
-            repositorio.animal(animalId, this::rellenarFormulario);
+        }
+
+        if (animalId != -1) {
+            boolean haySavedInstanceState = savedInstanceState != null;
+            repositorio.animal(animalId, animal -> {
+                if (!isAdded() || animal == null) {
+                    return;
+                }
+                if (haySavedInstanceState) {
+                    animalExistente = animal;
+                } else {
+                    rellenarFormulario(animal);
+                }
+            });
         }
     }
 
