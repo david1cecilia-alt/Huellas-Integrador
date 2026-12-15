@@ -127,6 +127,9 @@ public class FichaFragment extends Fragment {
 
     private void eliminar(Registro registro) {
         repositorio.borrar(registro, () -> {
+            if (!isAdded()) {
+                return;
+            }
             cargarRegistros();
             Snackbar.make(requireView(), R.string.snackbar_registro_eliminado, Snackbar.LENGTH_LONG)
                     .setAction(R.string.snackbar_deshacer, v -> repositorio.insertar(registro, this::cargarRegistros))
