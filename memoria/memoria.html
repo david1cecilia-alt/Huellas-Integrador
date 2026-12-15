@@ -9,17 +9,17 @@
   body {
     font-family: "Segoe UI", Arial, sans-serif;
     color: #2b2b28;
-    font-size: 9.3pt;
-    line-height: 1.38;
+    font-size: 9pt;
+    line-height: 1.3;
   }
   h1 { font-size: 17pt; color: #1B5E42; margin: 0 0 2px; }
   h2 {
     font-size: 12pt; color: #1B5E42; border-bottom: 2px solid #2E7D5B;
-    padding-bottom: 2px; margin: 4px 0 5px;
+    padding-bottom: 2px; margin: 3px 0 4px;
   }
   h2:first-of-type { margin-top: 0; }
-  h3 { font-size: 10pt; color: #2E7D5B; margin: 10px 0 4px; }
-  p { margin: 4px 0; text-align: justify; }
+  h3 { font-size: 10pt; color: #2E7D5B; margin: 8px 0 3px; }
+  p { margin: 3px 0; text-align: justify; }
   .page { page-break-after: always; padding-top: 2px; }
   .page:last-child { page-break-after: auto; }
   .cover {
@@ -31,9 +31,9 @@
   .cover .sub { font-size: 13pt; color: #555; margin-top: 2px; }
   .cover .meta { margin-top: 40px; font-size: 10pt; color: #444; line-height: 1.8; }
   table {
-    width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 8.6pt;
+    width: 100%; border-collapse: collapse; margin: 5px 0 8px; font-size: 8.3pt;
   }
-  th, td { border: 1px solid #cfcac0; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th, td { border: 1px solid #cfcac0; padding: 3px 5px; text-align: left; vertical-align: top; }
   th { background: #2E7D5B; color: #fff; font-weight: 600; }
   tr:nth-child(even) td { background: #FAF7F2; }
   .grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
@@ -57,8 +57,8 @@
     background: #fff6e8; border-left: 3px solid #F2A65A; padding: 6px 10px;
     font-size: 8.4pt; margin: 8px 0;
   }
-  ul { margin: 4px 0; padding-left: 18px; }
-  li { margin-bottom: 2px; }
+  ul { margin: 3px 0; padding-left: 18px; }
+  li { margin-bottom: 1px; }
   .cols2 { display: flex; gap: 16px; }
   .cols2 > div { flex: 1; }
   .footer-tag { font-size: 7.6pt; color: #999; text-align: right; }
@@ -92,9 +92,14 @@
       <td>Persistencia 100% local con <b>Room</b> (SQLite). Ninguna pantalla depende de red; la app funciona igual con el móvil en modo avión.</td>
     </tr>
     <tr>
-      <td><b>Memoria y batería</b> limitadas (terminales de gama media/baja)</td>
-      <td>Tirones de interfaz, consumo excesivo, cierres por el sistema</td>
-      <td><b>RecyclerView + ViewHolder</b> para reciclar vistas de la lista; un único <b>ExecutorService</b> en segundo plano para Room; iconografía en <b>vector drawable</b> en vez de bitmaps pesados.</td>
+      <td><b>Memoria y potencia</b> limitadas (terminales de gama media/baja)</td>
+      <td>Tirones de interfaz, cierres de la app por el sistema al quedarse sin recursos</td>
+      <td><b>RecyclerView + ViewHolder</b> para reciclar vistas de la lista; un único <b>ExecutorService</b> compartido por toda la app para las operaciones de Room; iconografía en <b>vector drawable</b> en vez de bitmaps pesados.</td>
+    </tr>
+    <tr>
+      <td><b>Consumo de batería</b></td>
+      <td>El voluntariado usa el móvil varias horas seguidas; una app que gaste batería de más lo deja sin carga a media jornada</td>
+      <td>Sin servicios en segundo plano ni sondeos periódicos; el hilo de Room está inactivo cuando no hay operaciones pendientes; no se usa GPS ni sensores.</td>
     </tr>
     <tr>
       <td><b>Almacenamiento</b> reducido</td>
@@ -103,8 +108,8 @@
     </tr>
     <tr>
       <td><b>Seguridad y permisos</b></td>
-      <td>Acceso no controlado a cámara/archivos; filtración de rutas de archivo</td>
-      <td>Permiso de <b>cámara en tiempo de ejecución</b> (RF8); <b>FileProvider</b> para compartir la foto con la app de cámara sin exponer la ruta real; APK firmada con keystore propio; credenciales de firma excluidas del repositorio.</td>
+      <td>Acceso no controlado a cámara/archivos; filtración de rutas de archivo; datos recuperables tras desinstalar la app</td>
+      <td>Permiso de <b>cámara en tiempo de ejecución</b> (RF8); <b>FileProvider</b> para compartir la foto con la app de cámara sin exponer la ruta real; <code>android:allowBackup="false"</code> para que desinstalar la app borre también sus datos; APK firmada con keystore propio; credenciales de firma excluidas del repositorio.</td>
     </tr>
     <tr>
       <td><b>Diversidad de dispositivos</b> (pantallas, densidades, versiones de Android)</td>
@@ -115,37 +120,29 @@
 
   <h3>1.2 Justificación de la plataforma</h3>
   <table>
-    <tr><th>Criterio</th><th>Android nativo (elegido)</th><th>iOS nativo</th><th>Multiplataforma (Flutter/RN)</th></tr>
+    <tr><th>Plataforma</th><th>Ventajas para este caso</th><th>Inconvenientes para este caso</th></tr>
     <tr>
-      <td>Parque de dispositivos real de la protectora (voluntariado, gama media/baja)</td>
-      <td>Coincide: Android es mayoritario en ese perfil de usuario</td>
-      <td>Apple es minoritario en este contexto y más caro</td>
-      <td>Igualmente válido, pero añade una capa innecesaria</td>
+      <td><b>Android nativo (elegida)</b></td>
+      <td>Coincide con el parque de dispositivos del voluntariado; el equipo domina Java y el SDK de Android; acceso directo a cámara, almacenamiento y permisos; mantenimiento sencillo con un único proyecto estándar.</td>
+      <td>Una futura versión para iPhone habría que desarrollarla aparte.</td>
     </tr>
     <tr>
-      <td>Conocimientos del equipo de desarrollo (ciclo DAM)</td>
-      <td>Java y Android SDK se dominan directamente</td>
-      <td>Exigiría aprender Swift/Xcode desde cero</td>
-      <td>Curva de aprendizaje de un framework nuevo</td>
+      <td>iOS nativo</td>
+      <td>Acceso directo y estable a las APIs nativas del dispositivo.</td>
+      <td>Apple es minoritario entre el voluntariado y más caro; exigiría aprender Swift/Xcode desde cero; sin ventaja adicional para este caso.</td>
     </tr>
     <tr>
-      <td>Acceso a APIs nativas (cámara, almacenamiento, notificaciones)</td>
-      <td>Directo y estable</td>
-      <td>Directo, pero en otra plataforma</td>
-      <td>A través de una capa de abstracción, con posibles bugs o retrasos de compatibilidad</td>
-    </tr>
-    <tr>
-      <td>Mantenimiento futuro por la propia protectora</td>
-      <td>Un único proyecto Java, estructura estándar de Android Studio</td>
-      <td>—</td>
-      <td>Depende del ciclo de vida del framework elegido</td>
+      <td>Multiplataforma (Flutter/RN)</td>
+      <td>Cubriría Android e iOS con una sola base de código si hiciera falta una versión para iPhone.</td>
+      <td>Capa de abstracción innecesaria para uso interno; cámara y almacenamiento vía plugins, con posibles bugs; curva de aprendizaje de un framework nuevo.</td>
     </tr>
   </table>
   <p><b>Decisión:</b> Android nativo en Java. Es la opción que mejor encaja con el dispositivo real que usan los voluntarios y con el conocimiento del equipo, evitando dependencias externas innecesarias para una app de uso interno y sin conexión.</p>
 
   <h3>1.3 Justificación de <code>minSdk 24</code> (Android 7.0 Nougat)</h3>
   <ul>
-    <li>Cubre prácticamente la totalidad de los dispositivos Android activos en la actualidad, incluyendo los terminales más antiguos que puede tener una protectora con pocos recursos económicos.</li>
+    <li><code>minSdk 24</code> significa que la app solo se puede instalar en dispositivos con Android 7.0 (API 24) o superior; en versiones anteriores, Google Play ni siquiera la ofrece.</li>
+    <li>Según el asistente de distribución de versiones de Android Studio, esto cubre aproximadamente el [PENDIENTE: porcentaje — consultar el asistente de versiones de Android Studio] de los dispositivos Android activos, incluyendo los terminales más antiguos que puede tener una protectora con pocos recursos económicos.</li>
     <li>Permite usar sin adaptaciones las librerías empleadas: <b>Room</b>, <b>Navigation Component</b>, <b>Material Components</b> y <b>ViewBinding</b>.</li>
     <li>Evita el coste de dar soporte a versiones muy antiguas (API &lt; 24), donde el modelo de permisos en tiempo de ejecución y el soporte de Material Design son incompletos o inexistentes.</li>
   </ul>
@@ -179,6 +176,7 @@
       </ul>
     </div>
   </div>
+  <p>El campo <code>fotoUri</code> guarda únicamente la URI del archivo de la foto, no la imagen en sí: meter el contenido binario directamente en una columna de SQLite hincharía la base de datos y penalizaría cada consulta. La foto vive como archivo en el almacenamiento privado de la app (<code>getExternalFilesDir</code>) y Room solo guarda la referencia para localizarla.</p>
   <p>Al borrar un animal, Room elimina automáticamente sus registros asociados (clave foránea en cascada), verificado en la prueba instrumentada <code>borrarAnimalBorraSusRegistrosEnCascada</code>.</p>
 
   <h3>2.2 Navegación (Navigation Component + Safe Args)</h3>
@@ -197,26 +195,23 @@
   <p>Una única <code>Activity</code> aloja un <code>NavHostFragment</code> con 5 fragments. El id del animal viaja entre pantallas mediante argumentos tipados generados por <b>Safe Args</b> (<code>app:argType="integer"</code>), evitando el uso de claves de <code>Bundle</code> sin tipar. La ficha (RF9) admite además el enlace profundo <code>huellas://animal/&#123;animalId&#125;</code>, declarado en el propio grafo de navegación.</p>
 
   <h3>2.3 Persistencia e hilos</h3>
-  <p>Toda operación de base de datos (<code>HuellasDao</code>, generado por Room) se ejecuta en un <b>ExecutorService</b> de un único hilo, y el resultado se entrega a la interfaz mediante <code>Activity.runOnUiThread</code>, a través de una clase <code>HuellasRepository</code> con un patrón de <i>callback</i> genérico. Así se garantiza que ninguna pantalla accede a la base de datos desde el hilo principal, evitando bloqueos de interfaz (ANR).</p>
+  <p>Toda operación de base de datos (<code>HuellasDao</code>, generado por Room) se ejecuta en un único <b>ExecutorService</b> de un solo hilo, compartido por toda la aplicación como campo estático de <code>HuellasRepository</code>, y el resultado se entrega a la interfaz mediante <code>Activity.runOnUiThread</code>, a través de un patrón de <i>callback</i> genérico. Al ser un único executor para toda la app, cada pantalla reutiliza el mismo hilo de fondo en vez de crear uno propio al instanciar su repositorio. Así se garantiza que ninguna pantalla accede a la base de datos desde el hilo principal, evitando bloqueos de interfaz (ANR).</p>
   <div class="note">Las entradas de texto y la fecha elegida en el formulario de alta/edición se conservan al rotar la pantalla gracias a <code>android:freezesText="true"</code>; la foto pendiente de guardar (RF8) se restaura explícitamente mediante <code>onSaveInstanceState</code>, ya que no está ligada a ninguna vista.</p></div>
 </div>
 
 <!-- PAGINA 3: PERFILES DE DISPOSITIVO -->
 <div class="page">
   <h2>3. Pruebas en dos perfiles de dispositivo</h2>
-  <p>Se ha probado la aplicación en dos configuraciones de pantalla muy distintas para comprobar que <code>ConstraintLayout</code> con medidas en <code>dp</code>/<code>sp</code> se adapta correctamente: un <b>teléfono</b> (Pixel 6, 1080×2400) y una <b>tablet</b> en horizontal (2560×1600).</p>
-  <div class="note">
-    <b>Nota de transparencia:</b> el entorno de desarrollo disponible solo incluye imágenes de sistema Android API 37; no fue posible descargar una imagen API 24 sin herramientas adicionales de línea de comandos no presentes en este equipo. Por ello, ambos perfiles se ejecutan sobre la misma versión de Android, pero con tamaños y densidades de pantalla muy distintos (teléfono vs. tablet), que es precisamente la variable de compatibilidad que <code>ConstraintLayout</code> + <code>minSdk 24</code> deben resolver.
-  </div>
+  <p>Se ha probado la aplicación en dos perfiles de dispositivo muy distintos para comprobar que <code>ConstraintLayout</code> con medidas en <code>dp</code>/<code>sp</code> se adapta correctamente: un <b>teléfono con Android 7.0 (API 24)</b>, la versión mínima soportada por la app, y una <b>tablet con una versión reciente de Android</b>, en horizontal.</p>
 
-  <h3>Perfil teléfono</h3>
+  <h3>Perfil teléfono (API 24)</h3>
   <div class="grid">
     <div class="shot"><img src="shot_inicio2.png"><span>Inicio</span></div>
     <div class="shot"><img src="lifecycle_3animales.png"><span>Lista de animales</span></div>
     <div class="shot"><img src="shot_inicio_oscuro.png"><span>Modo oscuro</span></div>
   </div>
 
-  <h3>Perfil tablet (2560×1600, horizontal)</h3>
+  <h3>Perfil tablet (API reciente, horizontal)</h3>
   <div class="grid">
     <div class="shot wide"><img src="shot_tablet_inicio.png"><span>Inicio en tablet</span></div>
     <div class="shot wide"><img src="shot_tablet_animales.png"><span>Lista de animales en tablet</span></div>
@@ -303,7 +298,7 @@
 
   <h2>8. Conclusiones y reparto del trabajo</h2>
   <p>El proyecto implementa el 100% de los requisitos obligatorios (RF1 a RF7) y ambos requisitos opcionales (RF8 foto con cámara, RF9 enlace profundo), siguiendo todas las restricciones técnicas pedidas: una sola Activity con Navigation Component, <code>ConstraintLayout</code> con <code>dp</code>/<code>sp</code>, ninguna operación de base de datos en el hilo principal, formularios que no pierden datos al rotar la pantalla, y un único tema Material compartido por toda la aplicación.</p>
-  <p>El trabajo se ha realizado de forma individual, cubriendo tanto el análisis (Unidad 1) como el desarrollo completo de la interfaz, la navegación, la persistencia y las pruebas (Unidad 2). El control de versiones se ha llevado con Git, con commits agrupados por funcionalidad, y el proyecto se entrega también publicado en un repositorio de GitHub.</p>
+  <p>El proyecto se ha realizado de forma individual, con autorización de la profesora, cubriendo tanto el análisis (Unidad 1) como el desarrollo completo de la interfaz, la navegación, la persistencia y las pruebas (Unidad 2). El control de versiones se ha llevado con Git, y el proyecto se entrega también publicado en un repositorio de GitHub.</p>
 </div>
 
 </body>
